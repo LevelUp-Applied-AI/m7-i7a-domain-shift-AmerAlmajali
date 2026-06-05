@@ -13,12 +13,23 @@ make smoke                 # CI substitute model on 5-row fixture
 make apply                 # your real model on full 1,033-row tech-news corpus
 ```
 
-## TODO for learner — fill these in before submitting
+## Hugging Face Hub model URL
 
-- **Hugging Face Hub model URL:** _(paste your HF Hub model URL here, e.g. `https://huggingface.co/<your-username>/m7-app-review-sentiment`)_
-- **Reproducibility command:** `cp .env.example .env` (set MODEL_HUB_ID), then `make apply`.
-- **What the model was trained on and why we're applying it here:**
-  _(1–2 paragraphs from the learner — what the app-review sentiment model was trained on, why we're testing it on tech / entertainment news, what we expect to learn about domain shift)_
+`https://huggingface.co/AmerAlmajali/m7-app-review-sentiment`
+
+## Reproducibility command
+
+```bash
+cp .env.example .env       # set MODEL_HUB_ID=AmerAlmajali/m7-app-review-sentiment
+pip install -r requirements.txt
+make apply                 # produces predictions.csv with 1,033 rows
+```
+
+## What the model was trained on and why we're applying it here
+
+The model is a DistilBERT checkpoint fine-tuned on app-store consumer reviews for three-class sentiment classification: **negative**, **neutral**, and **positive**. Training data consisted of short, first-person, colloquial review text — typically one to three sentences of opinionated consumer feedback about mobile applications. That register is emotionally direct, structurally simple, and heavily loaded with explicit sentiment words such as "great," "terrible," "crashes," and "love."
+
+This integration task applies that model to 1,033 tech and entertainment news articles from CNN and partner outlets. News articles are formal, third-person, and informational — they describe events, quote sources, and report facts rather than express personal opinions. The goal is to observe where the app-review model generalizes to this new domain and where it breaks down, surfacing the engineering question that Week B revisits explicitly: how much does domain mismatch hurt, and is fine-tuning on in-domain data worth the cost?
 
 ## Submission
 
